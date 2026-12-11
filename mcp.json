@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hayward": {
+      "command": "uvx",
+      "args": ["--from", "hayward[mcp]==1.19.0", "hayward", "mcp"]
+    }
+  }
+}

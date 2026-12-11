@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title desc">
+  <title id="title">Hayward</title>
+  <desc id="desc">A dark green square with a light shield and a hedgerow of three upright strokes.</desc>
+  <rect width="128" height="128" rx="24" fill="#1F3D2B"/>
+  <path d="M64 20 L102 34 V64 C102 86 86 102 64 110 C42 102 26 86 26 64 V34 Z" fill="#E8F0E3"/>
+  <g stroke="#2F6B3F" stroke-width="8" stroke-linecap="round">
+    <path d="M48 78 V52"/>
+    <path d="M64 82 V44"/>
+    <path d="M80 78 V52"/>
+  </g>
+  <path d="M38 86 H90" stroke="#2F6B3F" stroke-width="6" stroke-linecap="round"/>
+</svg>

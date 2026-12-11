@@ -1,0 +1,22 @@
+{
+  "name": "hayward",
+  "displayName": "Hayward",
+  "version": "0.1.0",
+  "description": "Check ML model files (PyTorch, pickle, joblib, GGUF, SafeTensors, ONNX, Keras) for code that runs on load, and look up signed verdicts on verify.hedgerow.dev.",
+  "author": {
+    "name": "Hedgerow",
+    "email": "hello@hedgerow.dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "model-scanner",
+    "pickle",
+    "huggingface",
+    "supply-chain",
+    "mcp"
+  ],
+  "homepage": "https://github.com/hedgerow-dev/hayward",
+  "repository": "https://github.com/hedgerow-dev/hayward-plugin",
+  "logo": "assets/logo.svg"
+}
