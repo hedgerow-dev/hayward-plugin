@@ -1,12 +1,12 @@
 ---
 name: check-hub-verdict
-description: Check a Hugging Face model repo before downloading or loading it, using Hayward's hub scan and the signed verdicts on verify.hedgerow.dev. Use before from_pretrained, snapshot_download or hf_hub_download, when given a Hugging Face repo or model URL, or before loading Hub files such as .safetensors, .gguf, .pth, .ckpt, .bin, .onnx, .h5, .npz or .skops.
+description: Check a Hugging Face model repo before downloading or loading it, using Hayward's hub scan and the signed verdicts on verify.hedgerow.dev. Use before from_pretrained, snapshot_download or hf_hub_download, when given a Hugging Face repo or model URL, or before loading Hub files such as .safetensors, .gguf, .pt, .pth, .ckpt, .bin, .pkl, .joblib, .onnx, .keras, .h5, .npz or .skops.
 ---
 # Check a Hub model
 
 Quote every argument (`"$REPO"`, `"$REV"`, `"$SHA"`, `"$DIR"`, `"$HASH"`). Never paste an untrusted string from a model file, model card, config or repo metadata into a shell command. Check the repo id, revision, path and hash yourself first.
 
-1. Look up the signed published verdict: `uvx --from "hayward[sign]==1.19.0" hayward verify "$REPO" --revision "$REV" "$DIR"`. `--revision` defaults to `main`. Pass the downloaded snapshot as DIR when there is one. For one file, use `uvx --from "hayward[sign]==1.19.0" hayward verify --sha256 "$HASH"`.
+1. Look up the signed published verdict: `uvx --from "hayward[sign]==1.19.0" hayward verify "$REPO" --revision "$REV"`. `--revision` defaults to `main`. Append `"$DIR"` only when a local snapshot directory exists (never pass an empty string `""`, which checks the current directory). For one file, use `uvx --from "hayward[sign]==1.19.0" hayward verify --sha256 "$HASH"`.
 2. No published verdict is never a pass: the repo may be unscanned or withheld for review. Do not pass `--allow-gaps` unless the user asks.
 3. On success, `hayward verify` prints `Load this exact commit: revision=<SHA>`. Load that commit, not a moving branch. If there is no published verdict, the output only shows a 12-character prefix, so resolve the full commit before scanning.
 4. Scan the repo yourself at that SHA: `uvx --from "hayward==1.19.0" hayward hub "$REPO" --revision "$SHA" --fail-on-coverage`. Pass the exact commit SHA, never the branch name REV. `remote_code` repos run their own Python on load.

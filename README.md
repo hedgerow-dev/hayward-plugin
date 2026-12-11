@@ -20,13 +20,13 @@ On macOS, Cursor launched from the Dock can get a short `PATH` that leaves out `
 
 - Link `uvx` into a folder the GUI already searches, for example `ln -s ~/.local/bin/uvx /usr/local/bin/uvx`.
 - Start Cursor from a terminal where `uvx` is on `PATH`.
-- In your own Cursor MCP settings, add a `hayward` server whose `command` is the full path, for example `~/.local/bin/uvx`, with the same `args` as below.
+- In your own Cursor MCP settings, add a `hayward` server whose `command` is the full path without `~` (Cursor starts MCP servers without a shell), for example `/Users/you/.local/bin/uvx`, with the same `args` as below.
 
 Do not edit this plugin's `mcp.json`. A plugin update replaces it.
 
 ### No `uvx`
 
-Install with `pip install "hayward[mcp,sign]==1.19.0"`. Then add a `hayward` server in your own Cursor MCP settings with `"command": "hayward", "args": ["mcp"]`. The `[sign]` extra is for `hayward verify` in `check-hub-verdict`.
+Install with `pip install "hayward[mcp,sign]==1.19.0"`. Then add a `hayward` server in your own Cursor MCP settings with `"command": "hayward", "args": ["mcp"]` (or the full path from `which hayward` if Cursor launched from the Dock cannot find it). The `[sign]` extra is for `hayward verify` in `check-hub-verdict`.
 
 ## Install
 
@@ -60,7 +60,7 @@ The server is a stdio process. `scan_path` only sees files on the machine that r
 
 - **Cursor IDE:** runs on your own machine, so it sees your local files.
 - **Cursor Cloud Agents:** runs on the agent's cloud VM, so it sees files there.
-- **Grok Bot:** runs on the Bot's cloud computer, so it sees files there, not on your laptop.
+- **Grok Bot:** runs on the bot's cloud computer, so it sees files there, not on your laptop.
 
 For Hub models, use the `check-hub-verdict` skill, which uses the network.
 
